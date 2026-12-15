@@ -6,10 +6,12 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 import _helpers
 from _helpers import REPO
 from kritva_mind import StrictJSONError, load_json_text
+from kritva_mind import contract
 from kritva_mind.__main__ import main
 
 
@@ -32,6 +34,43 @@ class StrictJSON(unittest.TestCase):
 
     def test_ordinary_json_loads(self):
         self.assertEqual(load_json_text('{"a": [1, 2.5, null, true, "x"]}'), {"a": [1, 2.5, None, True, "x"]})
+
+
+DEPTH_LIMIT = 64  # contract.MAX_NESTING_DEPTH; the contract's own schemas and examples nest at most 10 deep
+
+
+def nested_array(depth):
+    return "[" * depth + "]" * depth
+
+
+def nested_object(depth):
+    return '{"a":' * depth + "1" + "}" * depth
+
+
+class NestingDepth(unittest.TestCase):
+    """KCI-MIND-01: deep nesting is a strict-JSON error, never an uncaught RecursionError."""
+
+    def test_very_deep_input_is_a_strict_error(self):
+        for name, text in (("array", nested_array(100000)), ("object", nested_object(100000))):
+            with self.subTest(shape=name):
+                with self.assertRaises(StrictJSONError):
+                    load_json_text(text)
+
+    def test_depth_limit_is_exact(self):
+        for make in (nested_array, nested_object):
+            with self.subTest(shape=make.__name__):
+                load_json_text(make(DEPTH_LIMIT))
+                with self.assertRaises(StrictJSONError):
+                    load_json_text(make(DEPTH_LIMIT + 1))
+
+    def test_brackets_inside_strings_do_not_count(self):
+        text = json.dumps({"s": "[{" * 1000 + '\\"]}' * 3})
+        self.assertEqual(load_json_text(text), json.loads(text))
+
+    def test_recursion_error_from_the_parser_becomes_a_strict_error(self):
+        with mock.patch.object(contract.json, "loads", side_effect=RecursionError("deep")):
+            with self.assertRaises(StrictJSONError):
+                load_json_text("[]")
 
 
 def run_cli(*args):
@@ -63,6 +102,29 @@ class Cli(unittest.TestCase):
             code, _, err = run_cli("validate", "request", str(p))
             self.assertEqual(code, 2)
             self.assertIn("duplicate", err)
+
+    def test_deeply_nested_input_exits_two_with_a_mind_error(self):
+        # KCI-MIND-01: exit 2 (unusable input), not 1 (violations found), and no traceback.
+        with tempfile.TemporaryDirectory() as d:
+            for name, text in (("array", nested_array(100000)), ("object", nested_object(100000))):
+                with self.subTest(shape=name):
+                    p = Path(d) / f"deep-{name}.json"
+                    p.write_text(text)
+                    code, out, err = run_cli("validate", "request", str(p))
+                    self.assertEqual(code, 2)
+                    self.assertEqual(out, "")
+                    self.assertIn("MIND_INPUT_INVALID", err)
+                    self.assertIn("nest", err)
+
+    def test_input_at_the_depth_limit_is_validated(self):
+        doc = json.loads((REPO / "examples/valid/request.json").read_text())
+        doc["extra"] = json.loads(nested_object(DEPTH_LIMIT - 1))
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "r.json"
+            p.write_text(json.dumps(doc))
+            code, out, _ = run_cli("validate", "request", str(p))
+        self.assertEqual(code, 1)
+        self.assertIn("additionalProperties", out)
 
     def test_pinned_sense_version_option(self):
         f = str(REPO / "examples/valid/context-with-observations.json")
