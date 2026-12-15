@@ -1,7 +1,8 @@
 """Command line: python3 -m kritva_mind validate <request|context|result> FILE
 
 Exit status: 0 no violation found, 1 violations found, 2 unusable input
-(unreadable file, bad JSON, unsupported schema). Output order is deterministic.
+(unreadable file, bad JSON, unsupported schema). Input that is not strict JSON
+is reported with the code MIND_INPUT_INVALID. Output order is deterministic.
 """
 
 from __future__ import annotations
@@ -25,7 +26,10 @@ def main(argv=None) -> int:
     try:
         validator = ContractValidator()
         document = load_json_file(args.file)
-    except (OSError, StrictJSONError, SchemaError) as exc:
+    except StrictJSONError as exc:
+        print(f"error: {exc.code}: {exc}", file=sys.stderr)
+        return 2
+    except (OSError, SchemaError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     violations = validator.validate(args.kind, document, sense_contract_version=args.sense_contract_version)
