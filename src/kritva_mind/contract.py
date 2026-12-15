@@ -8,6 +8,7 @@ not accepted. A valid document is not thereby correct or safe.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Optional
 
@@ -25,8 +26,19 @@ _SCHEMA_FILES = {
 }
 
 
+# Deepest array or object nesting load_json_text accepts. The contract's own
+# schemas and examples nest at most 10 deep; the bound keeps Python's recursive
+# parser and the validator well inside the interpreter's recursion limit.
+MAX_NESTING_DEPTH = 64
+
+# A JSON string (skipped whole, so brackets inside it do not count) or a bracket.
+_STRING_OR_BRACKET = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|[\[\]{}]', re.DOTALL)
+
+
 class StrictJSONError(ValueError):
     """The text is not acceptable JSON for the contract (see load_json_text)."""
+
+    code = "MIND_INPUT_INVALID"
 
 
 def _no_duplicates(pairs):
@@ -52,16 +64,32 @@ def _no_constant(name):
     raise StrictJSONError(f"{name} is not valid JSON")
 
 
+def _check_nesting(text: str) -> None:
+    depth = 0
+    for m in _STRING_OR_BRACKET.finditer(text):
+        token = m.group()
+        if token in "[{":
+            depth += 1
+            if depth > MAX_NESTING_DEPTH:
+                raise StrictJSONError(f"JSON nesting is deeper than {MAX_NESTING_DEPTH} levels")
+        elif token in "]}":
+            depth -= 1
+
+
 def load_json_text(text: str) -> Any:
-    """Parse JSON, rejecting duplicate keys, NaN and Infinity.
+    """Parse JSON, rejecting duplicate keys, NaN and Infinity, and nesting
+    deeper than MAX_NESTING_DEPTH.
 
     Python's default parser silently keeps the last duplicate key, which would
     let two readers see different documents.
     """
+    _check_nesting(text)
     try:
         return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_no_constant, parse_float=_finite_float)
     except json.JSONDecodeError as exc:
         raise StrictJSONError(str(exc)) from exc
+    except RecursionError as exc:
+        raise StrictJSONError("JSON nesting is too deep to parse") from exc
 
 
 def load_json_file(path) -> Any:
