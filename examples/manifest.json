@@ -148,6 +148,18 @@
     "result-proposal-id-slash.json": {
       "schema": "result",
       "reason": "proposal_id uses the same identifier character set"
+    },
+    "request-timestamp-with-offset.json": {
+      "schema": "request",
+      "reason": "timestamps are UTC and end in Z; a numeric offset is rejected"
+    },
+    "context-unknown-contract-version.json": {
+      "schema": "context",
+      "reason": "contract_version must be the version of the schema (0.1.0)"
+    },
+    "result-unknown-contract-version.json": {
+      "schema": "result",
+      "reason": "contract_version must be the version of the schema (0.1.0)"
     }
   }
 }

@@ -60,6 +60,9 @@ Valid examples must pass their schema; invalid examples must fail it, and each f
 | [request-id-with-space.json](invalid/request-id-with-space.json) | request | identifiers use only A-Z a-z 0-9 . _ : - |
 | [result-id-too-long.json](invalid/result-id-too-long.json) | result | identifiers are at most 128 characters |
 | [result-proposal-id-slash.json](invalid/result-proposal-id-slash.json) | result | proposal_id uses the same identifier character set |
+| [request-timestamp-with-offset.json](invalid/request-timestamp-with-offset.json) | request | timestamps are UTC and end in Z; a numeric offset is rejected |
+| [context-unknown-contract-version.json](invalid/context-unknown-contract-version.json) | context | contract_version must be the version of the schema (0.1.0) |
+| [result-unknown-contract-version.json](invalid/result-unknown-contract-version.json) | result | contract_version must be the version of the schema (0.1.0) |
 
 ## What this is not
 

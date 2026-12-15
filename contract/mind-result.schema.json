@@ -6,7 +6,9 @@
   "type": "object",
   "properties": {
     "contract_version": {
-      "$ref": "urn:kritva:mind:contract:common:0.1.0#/$defs/ContractVersion"
+      "description": "The contract version this document follows. It must equal the version at the end of this schema's $id; a document for another version is not valid against this schema.",
+      "$ref": "urn:kritva:mind:contract:common:0.1.0#/$defs/ContractVersion",
+      "const": "0.1.0"
     },
     "result_id": {
       "$ref": "urn:kritva:mind:contract:common:0.1.0#/$defs/Id"
