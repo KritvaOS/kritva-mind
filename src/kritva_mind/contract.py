@@ -54,6 +54,16 @@ def _no_duplicates(pairs):
     return seen
 
 
+def _finite_float(literal):
+    # float() turns a literal outside the double range, such as 1e400, into
+    # inf (a JSON number literal cannot give NaN); the contract rejects
+    # Infinity, so such a number is rejected too.
+    value = float(literal)
+    if value in (float("inf"), float("-inf")):
+        raise StrictJSONError(f"number {literal} is not finite as a double")
+    return value
+
+
 def _no_constant(name):
     raise StrictJSONError(f"{name} is not valid JSON")
 
@@ -79,7 +89,7 @@ def load_json_text(text: str) -> Any:
     """
     _check_nesting(text)
     try:
-        return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_no_constant)
+        return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_no_constant, parse_float=_finite_float)
     except json.JSONDecodeError as exc:
         raise StrictJSONError(str(exc)) from exc
     except RecursionError as exc:
