@@ -1,15 +1,15 @@
 # kritva-mind
 
-> Planning and governance repository for the Mind request, context and result contract of the Kritva OS V2 plan. There is no implementation yet: the repository holds acceptance criteria, planning records, pull-request checks and rules, and no source code. The visibility class of this repository is PUBLIC (D-063).
+> Contract repository for the Mind request, context and result contract of the Kritva OS V2 plan. It holds the draft contract (0.1.0-draft JSON Schemas and examples), a standard-library validator for it with a command line and unit tests (task KOS-MIND-002, in progress, not accepted), acceptance criteria, planning records and pull-request checks. There is no reasoning provider, memory backend or other runtime, and no stable release. The visibility class of this repository is PUBLIC (D-063).
 
 | Property | Value |
 |---|---|
 | Project | KritvaOS (Kritva OS V2) |
 | Repository | `KritvaOS/kritva-mind` |
-| Repository Type | Capability (contract only; planning baseline, no implementation) |
+| Repository Type | Capability (draft contract and its validator; no runtime) |
 | Visibility Class | PUBLIC (owner decision D-063 in kritva-program; it is an exception to the D-039 recommendation of PRIVATE, and no release review is recorded) |
 | GitHub Setting | PUBLIC, the same as the class (D-063 in kritva-program keeps this repository public and takes it out of the return-to-private plan); OWNER-ATTESTED: no independent check of the setting and no verification date is recorded here |
-| Lifecycle Status | PLANNING (governance baseline only) |
+| Lifecycle Status | PLANNING (governance baseline, draft contract, validator in progress) |
 | Repository Owner | Project owner (role; see section 15) |
 | Security Owner | Security Owner role ([SECURITY.md](SECURITY.md)) |
 | Architecture | Proposed only ([ARCHITECTURE.md](ARCHITECTURE.md) stays PROPOSED, not approved): the contract task KOS-MIND-001 was accepted by the owner on 2026-11-10 with seven criteria waived ([COMPLETION_RECORD.md](COMPLETION_RECORD.md)); acceptance is a repository statement and weight and credit are decided in kritva-program |
@@ -23,13 +23,13 @@ This README follows the Kritva README standard ([`common/readme/README_STANDARD.
 
 ## 1. Purpose and Scope
 
-Kritva Mind is the part of Kritva OS V2 that will own the Mind request, context and result contract. Today this repository only plans that work.
+Kritva Mind is the part of Kritva OS V2 that will own the Mind request, context and result contract. Today this repository holds the draft contract and a validator for it; it runs no inference.
 
 **This repository owns** (as planned): the Mind request, context and result contract: inputs, context identity, output schema, uncertainty and error reporting, cancellation and deterministic validation.
 
 **This repository does not own**: sensing (kritva-sense), motion (kritva-motion), skill orchestration (kritva-skill), and the platform foundation (kritva-core).
 
-**Implementation state.** IMPLEMENTED: the governance baseline only: the planning records under [planning/](planning/), the acceptance criteria, the pull-request workflows and their scripts, the commit-message checker with its tests, and the `Makefile` structure check. ACCEPTED in this repository, with waivers: task KOS-MIND-001 (owner acceptance in chat, 2026-11-10, against [COMPLETION_RECORD.md](COMPLETION_RECORD.md); preview tag `v0.1.0`; see [planning/TASKS.md](planning/TASKS.md)). Its contract schemas under [contract/](contract/README.md) are still labelled 0.1.0-draft (a preview, not a stable interface) and the architecture ([ARCHITECTURE.md](ARCHITECTURE.md)) stays PROPOSED. IN PROGRESS, not accepted: a standard-library contract validator with unit tests (`src/kritva_mind/`, `tests/validator/`), for task KOS-MIND-002, started on the owner's instruction before the KOS-MIND-001 completion record; it validates the draft contract and earns no credit. NOT YET IMPLEMENTED: integration and regression gates, a reasoning provider, a memory backend and any release. Source folders are added only when a real task needs them, so their absence is intended and is not a defect.
+**Implementation state.** IMPLEMENTED: the governance baseline: the planning records under [planning/](planning/), the acceptance criteria, the pull-request workflows and their scripts, the commit-message checker with its tests, and the `Makefile` structure check. ACCEPTED in this repository, with waivers: task KOS-MIND-001 (owner acceptance in chat, 2026-11-10, against [COMPLETION_RECORD.md](COMPLETION_RECORD.md); preview tag `v0.1.0`; see [planning/TASKS.md](planning/TASKS.md)). Its contract schemas under [contract/](contract/README.md) are still labelled 0.1.0-draft (a preview, not a stable interface) and the architecture ([ARCHITECTURE.md](ARCHITECTURE.md)) stays PROPOSED. IN PROGRESS, not accepted: a standard-library contract validator (`src/kritva_mind/`: a limited JSON Schema 2020-12 validator, the semantic rules of `contract/SEMANTICS.md`, strict JSON loading and the command line `python3 -m kritva_mind validate`) with unit tests under `tests/validator/` that `make test-unit` and the `unit-tests` workflow run, for task KOS-MIND-002, started on the owner's instruction before the KOS-MIND-001 completion record; it validates the draft contract and earns no credit. NOT YET IMPLEMENTED: integration and regression gates, a reasoning provider, a memory backend and any release. Source folders are added only when a real task needs them, so their absence is intended and is not a defect.
 
 ## 2. Position in the KritvaOS Ecosystem
 
@@ -83,7 +83,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | GNU make | Convenience wrapper | any | `make --version` |
 | Git | Branching and the commit checker | any | `git --version` |
 
-There is no build, compiler or package toolchain because there is no implementation. Work follows [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md): branch from an up-to-date `main`, commit with the format in section 12, run the checks, open a pull request.
+There is no build, compiler or package toolchain: the validator is standard-library Python run from `src/` with `PYTHONPATH=src`, and nothing is packaged. Work follows [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md): branch from an up-to-date `main`, commit with the format in section 12, run the checks, open a pull request.
 
 ```bash
 make check          # check: required planning files exist; commit-message checker tests pass
@@ -165,7 +165,7 @@ Controlling statement ([AGENTS.md](AGENTS.md) section 3, the D-053 form): header
 
 ## 13. Safety and Security
 
-No implementation and no safety case exist at this planning stage: the repository contains no software that runs and no hardware, and it makes no safety claim. The planned contract can still influence what other software does, so its safety implications need human review when it is designed. The planning records state that any hardware-in-loop or physical validation claim stays gated on program milestone V2-M6 (HOLD) and that no architecture or safety reviewer was assigned when the criteria were written (program decision PD-007, since resolved on an interim basis by D-047: both roles are assigned to the owner). Software acceptance, tests, simulation and mocks are never described as hardware or safety validation. Mind describes requests and results of inference; deterministic validation of a result schema is a software property and does not show that a result is correct, safe or fit to command a robot.
+No safety case exists at this planning stage: the only software here is the draft contract validator and the repository checks, which run no inference and drive no robot, there is no hardware, and the repository makes no safety claim. The planned contract can still influence what other software does, so its safety implications need human review when it is designed. The planning records state that any hardware-in-loop or physical validation claim stays gated on program milestone V2-M6 (HOLD) and that no architecture or safety reviewer was assigned when the criteria were written (program decision PD-007, since resolved on an interim basis by D-047: both roles are assigned to the owner). Software acceptance, tests, simulation and mocks are never described as hardware or safety validation. Mind describes requests and results of inference; deterministic validation of a result schema is a software property and does not show that a result is correct, safe or fit to command a robot.
 
 **Reporting a vulnerability:** follow [SECURITY.md](SECURITY.md). It names GitHub private vulnerability reporting as the first route and gives a direct-contact fallback. The Security Owner reports having tested the reporting route on 18 October 2026 (D-068); that is ATTESTED, not independently verified, and nothing here promises a response time. Never put details of an unfixed vulnerability in a public issue, pull request or commit message.
 
