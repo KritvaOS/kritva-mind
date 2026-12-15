@@ -71,7 +71,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | [Makefile](Makefile) | Check targets; unimplemented gates exit 3 | INPUT; IMPLEMENTED | See section 11 |
 | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [LICENSE](LICENSE) | Rules, contribution steps, security policy, licence | AUTHORITATIVE | |
 | [contract/](contract/) | Proposed JSON Schemas for the request, context and result (0.1.0-draft) | INPUT; PROPOSED | Not accepted; `make test-unit` checks them only through the draft validator and the examples |
-| [src/kritva_mind/](src/kritva_mind/) | Contract validator: limited JSON Schema 2020-12 validator, semantic rules, command line | INPUT; IN PROGRESS (KOS-MIND-002) | Standard library only; `python3 -m kritva_mind validate <request\|context\|result> FILE` with `PYTHONPATH=src` |
+| [src/kritva_mind/](src/kritva_mind/) | Contract validator: limited JSON Schema 2020-12 validator, semantic rules, command line | INPUT; IN PROGRESS (KOS-MIND-002) | Standard library only; `python3 -m kritva_mind validate <request\|context\|result> FILE` and `python3 -m kritva_mind check <request-context\|result-request\|context-transition\|cancel> FILE ...` (cross-document rules) with `PYTHONPATH=src`; observations are checked against the Sense pin in `contract/COMPATIBILITY.md` unless `--sense-contract-version` is given |
 | [examples/](examples/README.md) | Synthetic valid and invalid documents and `manifest.json` | EVIDENCE; PROPOSED | Checked by `make test-unit`; not evidence that the contract is correct |
 | `include/`, `docs/`, `status/` | Interfaces, documentation, status report | NOT YET IMPLEMENTED (absent) | Added only when a real task needs them |
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kritva:mind:contract:common:0.1.0",
   "title": "Mind common definitions",
-  "description": "PROPOSED (KOS-MIND-001, contract 0.1.0-draft). Shared definitions for the Mind request, context and result schemas. Timestamps are RFC 3339 date-time in UTC; durations carry their unit in the field name (_ms).",
+  "description": "PROPOSED (KOS-MIND-001, contract 0.1.0-draft). Shared definitions for the Mind request, context and result schemas. Timestamps are RFC 3339 date-time in UTC, written with Z; durations carry their unit in the field name (_ms).",
   "$defs": {
     "ContractVersion": {
       "type": "string",
@@ -14,8 +14,10 @@
       "pattern": "^[A-Za-z0-9._:-]{1,128}$"
     },
     "Timestamp": {
+      "description": "RFC 3339 date-time in UTC: the time ends in Z (or z). A numeric offset, +00:00 included, is rejected, so every producer writes one form.",
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "pattern": "[Zz]$"
     },
     "Digest": {
       "description": "Algorithm-prefixed digest, for example sha256:<64 hex characters>.",

@@ -41,6 +41,10 @@ class StrictJSONError(ValueError):
     code = "MIND_INPUT_INVALID"
 
 
+class PinError(ValueError):
+    """COMPATIBILITY.md does not name exactly one pinned Sense contract version."""
+
+
 def _no_duplicates(pairs):
     seen = {}
     for k, v in pairs:
@@ -100,6 +104,27 @@ def default_contract_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "contract"
 
 
+_PIN_LINE = re.compile(r"^\*\*Pin\.\*\*(.*)$", re.MULTILINE)
+_SENSE_VERSION = re.compile(r"\bSense contract ([0-9]+\.[0-9]+\.[0-9]+)\b")
+
+
+def pinned_sense_contract_version(contract_dir: Optional[Path] = None) -> str:
+    """The Sense contract version pinned in contract/COMPATIBILITY.md ("**Pin.**" line).
+
+    Fails closed: raises PinError (or OSError if the file is unreadable) unless
+    the file has exactly one "**Pin.**" line naming exactly one version.
+    """
+    d = Path(contract_dir) if contract_dir else default_contract_dir()
+    text = (d / "COMPATIBILITY.md").read_text(encoding="utf-8")
+    lines = _PIN_LINE.findall(text)
+    if len(lines) != 1:
+        raise PinError(f"{d / 'COMPATIBILITY.md'}: expected one '**Pin.**' line, found {len(lines)}")
+    versions = sorted(set(_SENSE_VERSION.findall(lines[0])))
+    if len(versions) != 1:
+        raise PinError(f"{d / 'COMPATIBILITY.md'}: the '**Pin.**' line must name exactly one Sense contract version, found {versions}")
+    return versions[0]
+
+
 class ContractValidator:
     def __init__(self, contract_dir: Optional[Path] = None):
         d = Path(contract_dir) if contract_dir else default_contract_dir()
@@ -129,8 +154,19 @@ class ContractValidator:
         elif kind == "context":
             found += semantics.check_context(document, freshness, sense_contract_version)
         # A request alone has no observation to judge; cross-document rules
-        # (request with context, result with request) are in semantics.py.
+        # (request with context, result with request) are in semantics.py and
+        # reachable from the command line as `check`.
         return sort_violations(found)
 
 
-__all__ = ["ContractValidator", "KINDS", "SchemaError", "StrictJSONError", "Violation", "load_json_file", "load_json_text"]
+__all__ = [
+    "ContractValidator",
+    "KINDS",
+    "PinError",
+    "SchemaError",
+    "StrictJSONError",
+    "Violation",
+    "load_json_file",
+    "load_json_text",
+    "pinned_sense_contract_version",
+]
