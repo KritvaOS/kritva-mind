@@ -27,8 +27,8 @@ Task: KOS-MIND-001. These JSON Schemas (JSON Schema draft 2020-12) describe the 
 - **PARTIAL results.** Their proposals are advisory; `missing[]` says what Mind lacked, and a consumer must not execute them unless its own policy says so. Proposals of FAILED or CANCELLED results are not to be executed.
 - **Observations.** `observations[]` may carry the Sense `error_code` as `sense_error_code` (never for a VALID observation); the rules for `usable`, the Sense-to-Mind error mapping and the version check are in [SEMANTICS.md](SEMANTICS.md) section 6. `max_age_ns` may be 0.
 - **Identifiers.** All identifiers use 1 to 128 characters from `A-Z a-z 0-9 . _ : -`, matching Motion's. Whole-result digests and context retrieval are not defined ([SEMANTICS.md](SEMANTICS.md) section 7).
-- **Time and units.** Timestamps are RFC 3339 date-time; durations carry their unit in the name (`_ms`).
-- **Versioning.** `contract_version` is SemVer. A breaking change needs a new MAJOR version, a changelog entry and an approved decision. The `$id` values are URNs ending in the draft version; they are identifiers, not locations.
+- **Time and units.** Timestamps are RFC 3339 date-time in UTC and end in `Z`; a numeric offset, `+00:00` included, is rejected. Durations carry their unit in the name (`_ms`).
+- **Versioning.** `contract_version` is SemVer and must equal the version at the end of the schema's `$id` (now `0.1.0`); a document for any other version is rejected. A breaking change needs a new MAJOR version, a changelog entry and an approved decision. The `$id` values are URNs ending in the draft version; they are identifiers, not locations. `source_contract` in an observation names the Sense contract version and is not tied to this one.
 
 ## Limits
 

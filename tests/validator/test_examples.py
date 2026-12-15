@@ -63,6 +63,9 @@ class ManifestExamples(unittest.TestCase):
             "request-id-with-space.json": "pattern",
             "result-id-too-long.json": "pattern",
             "result-proposal-id-slash.json": "pattern",
+            "request-timestamp-with-offset.json": "pattern",
+            "context-unknown-contract-version.json": "const",
+            "result-unknown-contract-version.json": "const",
         }
         self.assertEqual(set(expected), set(MANIFEST["invalid"]), "update this table when an example is added")
         for name, code in expected.items():
