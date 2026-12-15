@@ -11,7 +11,8 @@ Observations are checked against the Sense contract version pinned in
 contract/COMPATIBILITY.md unless --sense-contract-version names another one.
 
 Exit status: 0 no violation found, 1 violations found, 2 unusable input
-(unreadable file, bad JSON, unsupported schema, no readable Sense pin). Output
+(unreadable file, bad JSON, unsupported schema, no readable Sense pin). Input
+that is not strict JSON is reported with the code MIND_INPUT_INVALID. Output
 order is deterministic.
 """
 
@@ -109,7 +110,10 @@ def main(argv=None) -> int:
             found = bool(lines)
         else:
             lines, found, pin = _check(args, validator)
-    except (OSError, StrictJSONError, SchemaError, PinError) as exc:
+    except StrictJSONError as exc:
+        print(f"error: {exc.code}: {exc}", file=sys.stderr)
+        return 2
+    except (OSError, SchemaError, PinError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     for line in lines:
