@@ -35,8 +35,9 @@ define not_implemented
 	@echo "NOT_IMPLEMENTED: $(1) has no tests yet; this is not a pass"; exit 3
 endef
 
-lint: ## Static analysis and lint (NOT_IMPLEMENTED: exits 3)
-	$(call not_implemented,lint)
+lint: ## Static checks of the Python files (scripts/lint.py, standard library only) and the linter's own tests
+	@python3 -m unittest discover -s tests/lint_check
+	@python3 scripts/lint.py
 test-unit: ## Unit tests: contract validator, semantic rules, examples (KOS-MIND-002)
 	@PYTHONPATH=src python3 -m unittest discover -s tests/validator -v
 test-integration: ## Integration tests (NOT_IMPLEMENTED: exits 3)
@@ -56,7 +57,7 @@ acceptance: ## Acceptance gate (NOT_IMPLEMENTED: exits 3)
 .PHONY: preflight preflight-commits readme-test hooks-install preflight-hook-on preflight-hook-off
 
 PREFLIGHT_BASE ?= origin/main
-PREFLIGHT_STEPS := check docs-check check-readme readme-test preflight-commits test-unit
+PREFLIGHT_STEPS := check docs-check check-readme readme-test preflight-commits lint test-unit
 
 preflight: ## Run the CI checks locally and report every failure (PREFLIGHT_BASE=origin/main)
 	@fail=""; \

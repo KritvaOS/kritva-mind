@@ -1,7 +1,6 @@
 """AC-004: the same input gives the same validation outcome."""
 
 import copy
-import json
 import random
 import subprocess
 import sys

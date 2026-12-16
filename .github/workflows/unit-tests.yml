@@ -1,4 +1,4 @@
-# unit-tests.yml: runs `make test-unit` (KOS-MIND-002). Not yet a required check: adding it to
+# unit-tests.yml: runs `make lint` and `make test-unit` (KOS-MIND-002). Not yet a required check: adding it to
 # `required_github_checks` in .github/kritva-gate.json needs an owner-approved kritva-program pipeline update.
 name: unit-tests
 
@@ -21,3 +21,6 @@ jobs:
           python-version: "3.12"
       - name: Contract validator unit tests (standard library only)
         run: make test-unit
+      - name: Lint the Python files and test the linter (standard library only)
+        if: ${{ !cancelled() }}
+        run: make lint
