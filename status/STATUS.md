@@ -2,14 +2,14 @@
 
 # Progress: KritvaOS/kritva-mind
 
-Derived snapshot of the kritva-program status view, taken 2026-11-28T07:00:05Z at baseline v17 (APPROVED). It can lag the program. The program view is the record: [https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md).
+Derived snapshot of the kritva-program status view, taken 2026-12-19T07:01:45Z at baseline v20 (APPROVED). It can lag the program. The program view is the record: [https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md).
 
 This repository sends facts only and earns no program credit by itself. Acceptance is decided by kritva-program, and this file never approves anything.
 
 ## Accepted progress
 
 ```text
-Accepted weight: 15.1%  (8 / 53 weight, 2 of 10 tasks)
+Accepted weight: 14.5%  (8 / 55 weight, 2 of 11 tasks)
 ███░░░░░░░░░░░░░░░░░
 ```
 
@@ -21,10 +21,10 @@ Accepted weight over total weight, where total covers completed Foundation work,
 |---|---|---|---|
 | M0 Foundation | `████████████████████` | 3 / 3 | 100.0% |
 | M1 Studio | `████████████████████` | 5 / 5 | 100.0% |
-| M2 Build & Artifact | `░░░░░░░░░░░░░░░░░░░░` | 0 / 21 | 0.0% |
+| M2 Build & Artifact | `░░░░░░░░░░░░░░░░░░░░` | 0 / 23 | 0.0% |
 | M5 Execution | `░░░░░░░░░░░░░░░░░░░░` | 0 / 18 | 0.0% |
 | M8 Production | `░░░░░░░░░░░░░░░░░░░░` | 0 / 6 | 0.0% |
-| **All** | `███░░░░░░░░░░░░░░░░░` | **8 / 53** | **15.1%** |
+| **All** | `███░░░░░░░░░░░░░░░░░` | **8 / 55** | **14.5%** |
 
 Milestone dates are owner-approved planning dates in the program, not delivery commitments.
 
@@ -47,6 +47,7 @@ Owner-approved V2 planning scope that is not in the baseline yet. Weights are es
 | `KOS-MIND-004` | Mind capability and contract integration | M2 | 6 | NOT_STARTED | NOT BASELINED |
 | `PROPOSED-NEW-MIND-003-01` | Context lifecycle model | M2 | 5 | NOT_STARTED | NOT BASELINED |
 | `PROPOSED-NEW-MIND-003-02` | Edge and Hybrid context conformance fixtures | M2 | 5 | NOT_STARTED | NOT BASELINED |
+| `PROPOSED-NEW-MIND-009` | Mind SEMANTICS section 4 wording and shared version-constraint fixtures (kritva-mind#48 items 4 and 6) | M2 | 2 | NOT_STARTED | NOT BASELINED |
 | `KOS-MIND-005` | Mind execution and runtime integration | M5 | 6 | NOT_STARTED | NOT BASELINED |
 | `KOS-MIND-006` | Mind execution conformance and validation | M5 | 6 | NOT_STARTED | NOT BASELINED |
 | `KOS-MIND-007` | Joint Mind-to-Skill integration | M5 | 6 | NOT_STARTED | NOT BASELINED |
@@ -58,7 +59,7 @@ Owner-approved V2 planning scope that is not in the baseline yet. Weights are es
 |---|---|---|
 | Execution | 2 of 2 baselined tasks reported COMPLETE by this repository | this repository's own report |
 | Evidence | no evidence gap recorded for this repository in the program's evidence health | the program's CI run verification |
-| Acceptance | 8 / 53 weight (bar above) | kritva-program approvals |
-| Release readiness | READY for the program; this progress figure is not readiness | program gates |
+| Acceptance | 8 / 55 weight (bar above) | kritva-program approvals |
+| Release readiness | Program-level only: NOT_READY, evaluated 2026-12-19T07:01:45Z (READY means no open program release gate and every baseline task credited). It is not this repository's or any deliverable's readiness, and this progress figure is not readiness | program gates |
 
 Reported execution is not acceptance, and a bar is not release readiness. Refresh this file by running `tools/publish_repo_progress.py` in kritva-program and merging the resulting pull request here.
