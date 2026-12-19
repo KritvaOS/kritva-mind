@@ -79,7 +79,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 
 | Tool | Purpose | Version | Check |
 |---|---|---|---|
-| Python 3 | Check scripts, PR gate, tests (standard library only) | 3.12 in CI; the scripts use only the standard library | `python3 --version` |
+| Python 3 | Check scripts, PR gate, tests (standard library only) | 3.12.16 in CI; the scripts use only the standard library | `python3 --version` |
 | GNU make | Convenience wrapper | any | `make --version` |
 | Git | Branching and the commit checker | any | `git --version` |
 
@@ -144,7 +144,7 @@ CI runs five workflows. `make check` is a local command and is not the same as C
 | `pr-acceptance-gate` | pull requests | `scripts/pipeline/pr_gate.py static` against `.github/kritva-gate.json`: report-only rules R01 commit format, R02 task exists and is open, R03 acceptance criteria changed, R04 protected paths, R05 completion record, R06 required workflows, R07 required approvals, R08 dependencies. REJECT fails the check; NEEDS_HUMAN and APPROVE pass it; it posts or updates a report comment and approves and merges nothing |
 | `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; not a required check yet, D-067), then `make docs-check` (relative links in every Markdown file) |
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
-| `unit-tests` | pull requests; push to `main` | `make test-unit`, then `make lint`, on Python 3.12; not a required check (adding it to `required_github_checks` needs an owner-approved kritva-program pipeline update) |
+| `unit-tests` | pull requests; push to `main` | `make test-unit`, then `make lint`, on Python 3.12.16; not a required check (adding it to `required_github_checks` needs an owner-approved kritva-program pipeline update) |
 
 | Command | Effect | Notes |
 |---|---|---|
