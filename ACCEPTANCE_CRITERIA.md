@@ -1,6 +1,6 @@
 # Acceptance Criteria: kritva-mind
 
-Standard: kritva-program `v2/planning/ACCEPTANCE_STANDARD.md` (proposed; approval pending PD-005, PD-006). Criteria below are for task KOS-MIND-001 (Mind request, context and result contract) and are proposed until the owner approves the task. Nothing here is accepted, weighted or credited.
+Standard: the Kritva V2 acceptance standard, APPROVED (PD-005 and PD-006 by D-080) and controlling under Owner decision Q-OD-01 (2026-12-19); authoritative copy `common/acceptance/ACCEPTANCE_STANDARD.md` in `KritvaOS/kritva-standard`. Criteria below are for task KOS-MIND-001 (Mind request, context and result contract) and are proposed until the owner approves the task. Nothing here is accepted, weighted or credited.
 
 ## 1. Purpose and scope
 
