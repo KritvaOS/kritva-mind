@@ -58,3 +58,33 @@ For the owner's consideration: findings SK-10 to SK-14 are open and none contrad
 - Skill's note was compared with Mind's schemas by reading; no code consumed a Mind result.
 - Motion's contract is an untagged draft and was not reviewed here.
 - The Skill side has not been reviewed by anyone other than the owner.
+
+## 6. Refresh against Skill `v0.1.1-draft` (2026-12-21)
+
+AI-assisted re-read for audit finding KCI-MIND-06 (kritva-mind issue 54). It is not an independent review and records no owner disposition: the owner dispositions of 2026-11-04 in section 3 stand, and the refresh results below are pending the owner's review. Nothing here approves either contract or earns credit.
+
+| Item | Value |
+|---|---|
+| Skill revision | kritva-skill annotated tag `v0.1.1-draft`, commit `80957f0dad5f04b2220c5f286e79329b22fb23b1` (pull request 55 merged): `contract/SKILL_CONTRACT.md` (0.1.1-draft), `contract/manifest.schema.json`, `contract/execution-report.schema.json`. Its `contract/` tree equals Skill `main` at `355f6cb58b96d007ac38956f569bf354e2ee60d0`. |
+| Mind revision | kritva-mind `main` at `d53415660e` plus the `SEMANTICS.md` section 4 wording landed with this refresh (joint review issue 48, item 6). |
+| Joint review | kritva-mind issue 48 (closed), owner dispositions of 2026-12-08; Skill dispositions in its contract section 11. |
+
+| ID | Result against `v0.1.1-draft` | Evidence |
+|---|---|---|
+| SK-1 | AGREES | Skill `mindProposalSource` requires `proposal_id` |
+| SK-2 | AGREES | Skill manifest `skill_id` and Mind `SkillId` use the identical pattern |
+| SK-3 | AGREES | Skill section 2.3 grammar matches Mind section 3; Skill adds CT-028 and CT-029 for the caret 0.0.x and invalid-range cases. The matching Mind fixtures (issue 48, item 4) are not yet in this repository |
+| SK-4 | AGREES | Skill keeps `mind_result_status` (required) and `mind_created_at` (optional) in `mindProposalSource` (issue 48, item 1) |
+| SK-5 | AGREES | Skill section 5 keeps release approval, authorization, preconditions and Motion admission separate; Mind fields stay advisory (section 4) |
+| SK-6 | AGREES | Skill section 4.1 uses the Mind order for evaluation and reporting only; Mind section 4 now says a consumer that ranks proposals must use that order and Mind does not require ranking, scheduling or serialization (issue 48, item 6) |
+| SK-7 | AGREES | Skill section 4 and section 6: Mind's `precondition.expression` is descriptive and never evaluated |
+| SK-8 | AGREES | Skill declines proposals of CANCELLED results; Skill run cancellation is in its section 7.4 |
+| SK-9 | AGREES | Skill disposition is `RECEIVED`, then `CLEARED` or `DECLINED` (section 4) |
+| SK-10 | RESOLVED | Mind `Id` is now 1 to 128 characters from `A-Z a-z 0-9 . _ : -`, the same set as Motion |
+| SK-11 | RESOLVED | Skill section 8.2: SHA-256 over the RFC 8785 serialization of the whole result, scope `mind-result`, with the encoding equivalence to Mind's `sha256:<hex>` strings (issue 48, item 7) |
+| SK-12 | OPEN | Skill section 6.1 keeps the trusted state source PROVISIONAL; retrieving context still depends on the undecided transport |
+| SK-13 | OPEN (no Mind change) | Skill section 7.2 maps Motion states PROVISIONALLY (kritva-motion issue 76); Mind has no Motion interface |
+| SK-14 | OPEN | Skill sections 3.1, 5.1, 5.2 and 6.1 keep capability identifiers, principal and permissions, the release approval registry and the state source PROVISIONAL |
+| SK-15 | NOTED | Skill now has a PROPOSED 0.1.1-draft contract package with schemas; it is not approved or released |
+
+Still open after this refresh: the Mind fixtures for issue 48 item 4, and SK-12 to SK-14 on the Skill side.
