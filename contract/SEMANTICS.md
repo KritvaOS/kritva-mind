@@ -47,7 +47,7 @@ A context is a sequence of immutable revisions identified by `context_id` and `r
 ## 4. Proposal rules the validator must check
 
 - `proposal_id` is unique within one result.
-- Consumers order proposals by `priority` ascending (0 first), then by `proposal_id` ascending by code point. A proposal with no `priority` comes after every proposal that has one. The array order is not authoritative.
+- A consumer that ranks proposals MUST use this order: `priority` ascending (0 first), then `proposal_id` ascending by code point. A proposal with no `priority` comes after every proposal that has one. The array order is not authoritative. Mind does not require a consumer to rank, schedule or serialize proposals.
 - The proposals of a PARTIAL result are advisory. A consumer must not execute them unless its own policy says so explicitly. Proposals of FAILED and CANCELLED results are not to be executed.
 
 ## 5. Replay evidence (AC-011)
