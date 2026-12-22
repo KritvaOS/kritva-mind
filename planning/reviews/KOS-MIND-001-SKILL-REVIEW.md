@@ -65,7 +65,7 @@ AI-assisted re-read for audit finding KCI-MIND-06 (kritva-mind issue 54). It is 
 
 | Item | Value |
 |---|---|
-| Skill revision | kritva-skill annotated tag `v0.1.1-draft`, commit `80957f0dad5f04b2220c5f286e79329b22fb23b1` (pull request 55 merged): `contract/SKILL_CONTRACT.md` (0.1.1-draft), `contract/manifest.schema.json`, `contract/execution-report.schema.json`. Its `contract/` tree equals Skill `main` at `355f6cb58b96d007ac38956f569bf354e2ee60d0`. |
+| Skill revision | kritva-skill annotated, unsigned tag `v0.1.1-draft` (tag object `b70780907edd4f997502b8d17d018cabe447d95b`, created by the owner on 2026-12-22), commit `80957f0dad5f04b2220c5f286e79329b22fb23b1` (pull request 55 merged): `contract/SKILL_CONTRACT.md` (0.1.1-draft), `contract/manifest.schema.json`, `contract/execution-report.schema.json`. Its `contract/` tree equals Skill `main` at `355f6cb58b96d007ac38956f569bf354e2ee60d0`. |
 | Mind revision | kritva-mind `main` at `d53415660e` plus the `SEMANTICS.md` section 4 wording landed with this refresh (joint review issue 48, item 6). |
 | Joint review | kritva-mind issue 48 (closed), owner dispositions of 2026-12-08; Skill dispositions in its contract section 11. |
 
@@ -88,3 +88,5 @@ AI-assisted re-read for audit finding KCI-MIND-06 (kritva-mind issue 54). It is 
 | SK-15 | NOTED | Skill now has a PROPOSED 0.1.1-draft contract package with schemas; it is not approved or released |
 
 Still open after this refresh: the Mind fixtures for issue 48 item 4, and SK-12 to SK-14 on the Skill side.
+
+Re-run on 2026-12-22 against the files read through the tag itself (`contract/` tree `9f2aec20396799e8ccaffca151ab0152601fa0a2`, which Skill `main` still has): every result above is unchanged. Checked directly: `mindProposalSource` requires `proposal_id` and `mind_result_status` and leaves `mind_created_at` optional (SK-1, SK-4); the manifest `skill_id` pattern equals Mind `SkillId` (SK-2); section 4 gives `RECEIVED` then `CLEARED` or `DECLINED` (SK-9); Mind `Id` is `^[A-Za-z0-9._:-]{1,128}$` (SK-10); section 8.2 defines the RFC 8785 digest (SK-11); sections 3.1, 5.1, 5.2, 6.1 and 7.2 are still headed PROVISIONAL (SK-12 to SK-14).
