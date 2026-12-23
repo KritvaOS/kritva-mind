@@ -1,5 +1,5 @@
-# unit-tests.yml: runs `make lint` and `make test-unit` (KOS-MIND-002). Not yet a required check: adding it to
-# `required_github_checks` in .github/kritva-gate.json needs an owner-approved kritva-program pipeline update.
+# unit-tests.yml: runs `make lint` and `make test-unit` (KOS-MIND-002). A required check: the main ruleset requires
+# `unit-tests`, and .github/kritva-gate.json lists it (kritva-program D-236 and D-237).
 name: unit-tests
 
 on:

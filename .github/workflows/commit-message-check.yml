@@ -36,5 +36,7 @@ jobs:
           git diff --name-only --diff-filter=AMR -z "${BASE_SHA}" HEAD | xargs -0 -r python3 scripts/check_conflict_markers.py
       - name: Test the action pin checker
         run: python3 tests/action_pin_check/test_check_action_pins.py -v
+      - name: Test the PR gate file against the required checks
+        run: python3 tests/gate_file/test_gate_file.py -v
       - name: Check that every action is pinned to a commit SHA
         run: python3 scripts/check_action_pins.py

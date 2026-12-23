@@ -30,7 +30,8 @@
     "secret-scan",
     "commit-message-check",
     "pr-acceptance-gate",
-    "readme-check"
+    "readme-check",
+    "unit-tests"
   ],
   "task_prefix": "KOS-MIND",
   "task_registry": {
