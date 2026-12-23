@@ -21,6 +21,7 @@ REQUIRED := ACCEPTANCE_CRITERIA.md AGENTS.md CONTRIBUTING.md SECURITY.md LICENSE
 check: ## Required planning files exist; commit-message checker tests pass
 	@for f in $(REQUIRED); do test -f $$f || { echo "missing $$f"; exit 1; }; done
 	@python3 -m unittest discover -s tests/commit_message_check
+	@python3 tests/gate_file/test_gate_file.py
 	@echo "check ok"
 
 docs-check: ## Every relative Markdown link points to an existing file
