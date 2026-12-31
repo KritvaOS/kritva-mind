@@ -1,5 +1,5 @@
 {
-  "_note": "Expected outcome of each example against the proposed 0.1.0-draft schemas. Valid files must pass their schema; invalid files must fail it.",
+  "_note": "Expected outcome of each example against the proposed 0.1.0 schemas. Valid files must pass their schema; invalid files must fail it.",
   "valid": {
     "request.json": "request",
     "context-active.json": "context",

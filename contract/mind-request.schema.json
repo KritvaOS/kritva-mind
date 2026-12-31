@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kritva:mind:contract:request:0.1.0",
   "title": "Mind request",
-  "description": "PROPOSED (KOS-MIND-001, contract 0.1.0-draft). A request for Mind to interpret a task in a context.",
+  "description": "PROPOSED (KOS-MIND-001, contract 0.1.0). A request for Mind to interpret a task in a context.",
   "type": "object",
   "properties": {
     "contract_version": {

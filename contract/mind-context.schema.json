@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kritva:mind:contract:context:0.1.0",
   "title": "Mind context",
-  "description": "PROPOSED (KOS-MIND-001, contract 0.1.0-draft). A revision of a context. Identity and revision are immutable; an update creates a new revision and never overwrites the context an earlier request used. Cancellation is an explicit event of a request, not a context state.",
+  "description": "PROPOSED (KOS-MIND-001, contract 0.1.0). A revision of a context. Identity and revision are immutable; an update creates a new revision and never overwrites the context an earlier request used. Cancellation is an explicit event of a request, not a context state.",
   "type": "object",
   "properties": {
     "contract_version": {

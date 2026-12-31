@@ -1,4 +1,4 @@
-# Mind contract semantics (PROPOSED, 0.1.0-draft)
+# Mind contract semantics (PROPOSED, 0.1.0)
 
 Task: KOS-MIND-001. Rules that the JSON Schemas cannot express, written so that a validator and a consumer can implement them without guessing. Proposed, not accepted, not reviewed by anyone but the owner (interim D-047). Nothing here is implemented: no validator or runtime exists, and these rules are not hardware or safety validation. The schemas are in this folder; see [README.md](README.md).
 

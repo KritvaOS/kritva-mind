@@ -1,6 +1,8 @@
-# Mind contract (PROPOSED, 0.1.0-draft)
+# Mind contract (PROPOSED, 0.1.0)
 
 Task: KOS-MIND-001. These JSON Schemas (JSON Schema draft 2020-12) describe the Mind request, context and result. They are a proposed contract artifact: not accepted, not released, and not an interface other repositories may rely on. The design is in [ARCHITECTURE.md](../ARCHITECTURE.md); the criteria are in [ACCEPTANCE_CRITERIA.md](../ACCEPTANCE_CRITERIA.md).
+
+The contract version is `0.1.0` everywhere: in each schema's `$id` and `contract_version`, in the examples and in these documents. Records written before 2026-12-31 call the same contract `0.1.0-draft`. The contract is still PROPOSED.
 
 | File | Describes |
 |---|---|
