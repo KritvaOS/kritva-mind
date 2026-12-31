@@ -1,7 +1,7 @@
 """kritva-mind: contract validation (KOS-MIND-002).
 
 Validates Mind request, context and result documents against the proposed
-0.1.0-draft contract. It implements no reasoning provider, memory backend or
+0.1.0 contract. It implements no reasoning provider, memory backend or
 transport, and it is not hardware or safety validation.
 """
 

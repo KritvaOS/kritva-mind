@@ -1,7 +1,7 @@
 """Load the Mind contract schemas and validate documents against them.
 
 Validation = schema keywords (jsonschema_lite) + semantic rules (semantics).
-The schemas are the 0.1.0-draft contract under contract/; they are proposed,
+The schemas are the proposed 0.1.0 contract under contract/; they are proposed,
 not accepted. A valid document is not thereby correct or safe.
 """
 

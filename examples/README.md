@@ -1,4 +1,4 @@
-# Mind contract examples (PROPOSED, 0.1.0-draft)
+# Mind contract examples (PROPOSED, 0.1.0)
 
 Task: KOS-MIND-001. Examples for the proposed schemas in [contract/](../contract/README.md). They are synthetic: the identifiers, provider and model names, digests and times are made up and describe no real robot, provider or run. [manifest.json](manifest.json) records which schema each example is checked against and the expected outcome.
 
